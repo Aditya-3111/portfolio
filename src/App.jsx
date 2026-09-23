@@ -30,6 +30,35 @@ const SKILLS = {
   ],
 }
 
+const EXPERIENCE = [
+  {
+    role: 'IT Executive',
+    company: 'Magnum Ventures Limited, Ghaziabad',
+    duration: 'Sept 2026 – Present',
+    dotColor: 'bg-accent',
+    badgeClass: 'bg-green-400/10 text-green-400 border-green-400/20',
+    points: [
+      'Manage day-to-day IT infrastructure, systems support and network operations',
+      'Handle software deployment, troubleshooting and end-user technical support',
+      'Coordinate with vendors and departments on IT procurement and maintenance',
+      'Support digital process improvements and automation across departments',
+    ],
+  },
+  {
+    role: 'Software Developer',
+    company: 'Infosoft Technology, Ghaziabad',
+    duration: 'Oct 2025 – July 2026',
+    dotColor: 'bg-violet-400',
+    badgeClass: 'bg-violet-400/10 text-violet-400 border-violet-400/20',
+    points: [
+      'Built efficient and scalable web backends using Python Flask & MySQL',
+      'Designed RESTful APIs integrated with React JS frontends',
+      'Trained and deployed AI/ML models to automate business processes',
+      'Maintained secure, high-performance application functionality',
+    ],
+  },
+]
+
 const PROJECTS = [
   {
     title: 'Invoice AI Reader',
@@ -308,10 +337,11 @@ export default function App() {
                 <span className="text-gray-400 text-4xl sm:text-5xl lg:text-6xl">Shukla</span>
               </h1>
               <p className="text-lg text-gray-400 leading-relaxed mb-8 max-w-lg">
-                Software Engineer building intelligent backends, AI/ML systems,
-                and full-stack web applications. Currently at{' '}
-                <span className="text-accent font-medium">Infosoft Technology</span>,
-                passionate about turning ideas into impactful products.
+                IT Executive and Software Engineer with hands-on experience in
+                backend development, AI/ML systems, and full-stack web apps.
+                Currently at{' '}
+                <span className="text-accent font-medium">Magnum Ventures Limited</span>,
+                passionate about building reliable, efficient technology solutions.
               </p>
 
               <div className="flex flex-wrap gap-3 mb-8">
@@ -526,33 +556,30 @@ export default function App() {
               </h3>
               <div className="relative">
                 <div className="absolute left-4 top-0 bottom-0 w-px bg-border" />
-                <div className="pl-12 relative">
-                  <div className="absolute left-2.5 top-1.5 w-3 h-3 rounded-full bg-accent border-2 border-ink" />
-                  <div className="bg-card rounded-2xl border border-border p-6 card-hover">
-                    <div className="flex items-start justify-between flex-wrap gap-2 mb-3">
-                      <div>
-                        <h4 className="font-display font-bold text-light">Software Developer</h4>
-                        <p className="text-accent text-sm font-medium">Infosoft Technology, Ghaziabad</p>
+                {EXPERIENCE.map((job) => (
+                  <div key={job.company} className="pl-12 relative mb-8 last:mb-0">
+                    <div className={`absolute left-2.5 top-1.5 w-3 h-3 rounded-full ${job.dotColor} border-2 border-ink`} />
+                    <div className="bg-card rounded-2xl border border-border p-6 card-hover">
+                      <div className="flex items-start justify-between flex-wrap gap-2 mb-3">
+                        <div>
+                          <h4 className="font-display font-bold text-light">{job.role}</h4>
+                          <p className="text-accent text-sm font-medium">{job.company}</p>
+                        </div>
+                        <span className={`text-xs px-3 py-1 rounded-full font-semibold border ${job.badgeClass}`}>
+                          {job.duration}
+                        </span>
                       </div>
-                      <span className="text-xs px-3 py-1 rounded-full bg-green-400/10 text-green-400 border border-green-400/20 font-semibold">
-                        Oct 2025 – Present
-                      </span>
+                      <ul className="space-y-2 text-sm text-gray-400">
+                        {job.points.map((item) => (
+                          <li key={item} className="flex gap-2">
+                            <span className="text-accent mt-0.5">▸</span>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <ul className="space-y-2 text-sm text-gray-400">
-                      {[
-                        'Built efficient and scalable web backends using Python Flask & MySQL',
-                        'Designed RESTful APIs integrated with React JS frontends',
-                        'Trained and deployed AI/ML models to automate business processes',
-                        'Maintained secure, high-performance application functionality',
-                      ].map((item) => (
-                        <li key={item} className="flex gap-2">
-                          <span className="text-accent mt-0.5">▸</span>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
                   </div>
-                </div>
+                ))}
               </div>
             </FadeSection>
 
